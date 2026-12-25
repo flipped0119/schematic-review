@@ -65,8 +65,9 @@ def cmd_load(a):
     src = Path(a.design).resolve()
     if not src.is_file():
         sys.exit(f"找不到文件：{src}")
-    if not shutil.which("node"):
-        sys.exit("需要 Node.js 22.15 以上")
+    ver = subprocess.run(["node", "--version"], capture_output=True, text=True).stdout.strip() if shutil.which("node") else "没有安装"
+    if [int(x) for x in re.findall(r"\d+", ver)[:2]] < [22, 15]:
+        sys.exit(f"需要 Node.js 22.15 以上，当前：{ver}")
     out = Path(a.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:

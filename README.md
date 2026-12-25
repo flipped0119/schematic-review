@@ -12,16 +12,20 @@
 ```text
 请帮我安装 schematic-review 技能，仓库：https://github.com/flipped0119/schematic-review
 
-1. 把仓库里的 skills/schematic-review 整个文件夹复制到你的用户技能目录：
+1. 把仓库下载到临时目录，再把其中的 skills/schematic-review 整个文件夹复制到你的用户技能目录：
    - Codex：~/.agents/skills/schematic-review
    - Claude Code：~/.claude/skills/schematic-review
-   - 其他 agent：用你自己的技能目录；没有技能目录就放到 ~/.agents/skills/schematic-review
+   - 其他 agent：用你自己的技能目录；没有就放到 ~/.agents/skills/schematic-review
    Windows 上 ~ 是 %USERPROFILE%。没有 git 就下载 https://github.com/flipped0119/schematic-review/archive/refs/heads/main.zip 解压。
-   复制后 SKILL.md 应该直接在 schematic-review 文件夹里。已经有旧版就先告诉我，再替换。
-2. 检查 Python 3.10 以上和 Node.js 22.15 以上（Node.js 只在读 .DSN 时需要）。缺了就告诉我怎么装，不要自行安装。
-3. 安装 Python 包 pillow 和 pypdfium2。Windows 用 python -m pip，其他系统用 python3 -m pip；如果系统不允许直接装，而本机有 uv，就跳过这步，脚本会自动处理。
-4. 验证：用 --help 运行 scripts/schematic_prep.py 和 scripts/sch_net.py，都要能正常打印用法。
-5. 告诉我装在哪里、验证结果，以及是否需要重启才能使用。
+   复制后 SKILL.md 应该直接在 schematic-review 文件夹里。如果已经有旧版，先问我再替换。装好后删掉你下载的临时文件。
+2. 检查 Python 3.10 以上和 Node.js 22.15 以上（Node.js 只在读 OrCAD .DSN 时需要）。缺了就告诉我怎么装，不要自行安装。
+3. 安装 Python 包 pillow 和 pypdfium2：Windows 用 python -m pip install，其他系统用 python3 -m pip install。
+   如果报 externally-managed-environment：本机有 uv 就跳过这步，脚本首次运行会联网自动下载；没有 uv 就停下来问我，不要用 --break-system-packages 强装。
+4. 进入安装好的 schematic-review 文件夹验证（Windows 把 python3 换成 python），三条都要正常：
+   python3 scripts/schematic_prep.py --help
+   python3 scripts/sch_net.py --help
+   node scripts/vendor/universal-netlist.mjs --version（显示 v0.0.0-dev 是正常的；没装 Node.js 就跳过）
+5. 告诉我装在哪里和验证结果，并提醒我：新开一个会话再用；如果还是找不到这个技能，就重启程序。
 ```
 
 ## 使用：复制后改文件名
