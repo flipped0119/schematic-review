@@ -1,0 +1,20 @@
+# Weekly dependency updates for GitHub Actions.
+# Minor and patch updates are grouped to keep PR noise low; major updates open separately for review.
+# Python/Node package ecosystems are intentionally omitted: this repo has no pyproject.toml,
+# requirements.txt, or package.json manifest (the bundled JS helper is vendored).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      actions-minor-and-patch:
+        update-types:
+          - minor
+          - patch
